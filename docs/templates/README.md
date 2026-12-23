@@ -41,9 +41,10 @@ imitate a consultant's design report.
   Sampling a lognormal fitted to that paper's mean and 95% value, the highest chance for a single shallow-founded
   building of reaching Stage 2 category "very slight" or higher is {{max_p_cat1}}% (building {{max_p_cat1_id}}); the chance
   that volume loss exceeds the design value is {{p_exceed_design_min}}% to {{p_exceed_design_max}}% depending on the ground zone.
-- **Those probabilities may be too low.** Another opened paper (S7) reports Kallang Formation volume losses as
-  high as 3% on Downtown Line 3 and quotes 1.4 to 4% for the North East Line; with the design K, building
-  {{max_p_cat1_id}} reaches category 1 at about {{vl_cat1}}%. S5 also defines its 95% value as the mean plus 1.645 standard deviations,
+- **Those probabilities may be too low.** Two other opened papers give higher values. S7 reports Kallang Formation
+  volume losses as high as 3% on Downtown Line 3 and quotes 1.4 to 4% for the North East Line; S11 says that
+  losses on that line could go up to 5% in Kallang Formation and in mixed ground, above the {{vl_design_kf}}% design value.
+  With the design K, building {{max_p_cat1_id}} reaches category 1 at about {{vl_cat1}}%. S5 also defines its 95% value as the mean plus 1.645 standard deviations,
   not as a percentile. Fitting that standard deviation instead gives {{p_exceed_sd_min}}% to {{p_exceed_sd_max}}% for exceeding the
   design value. The figures depend on the assumed shape and exclude stoppages; they are not risk figures for any project.
 - **What drives the answer.** In the sensitivity study for building {{tornado_id}}, {{tornado_order}}. Its
