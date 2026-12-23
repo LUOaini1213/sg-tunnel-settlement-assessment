@@ -160,20 +160,24 @@ def build(out: Path = OUT) -> int:
             for r in scr]
     mcb = unc["base"]["buildings"]
     story += [P("6. Results", H2),
-              P(f"<b>Design-basis screening.</b> {c['n_stage1']} of {c['n_buildings']} buildings are negligible at Stage 1 and {c['n_low']} are "
+              P(f"<b>Design-basis screening.</b> {c['n_stage1']} of {c['n_buildings']} buildings stop at Stage 1 as negligible and {c['n_low']} are "
                 f"low risk at Stage 2. {c['n_more']} need work outside this study: {c['n_stage3_shallow']} on shallow foundations go to "
                 f"Stage 3, {c['n_mixed']} on mixed foundations goes to Stage 3 and {c['n_piled']} on piles need a pile assessment. The rank is "
                 "the suggested order of priority for instrumentation."),
               tbl(["Rank", "Bldg", "Zone", "Foundation", "Settlement (mm)", "Slope", "Tensile strain (%)", "Stage 2 cat.", "Index sum", "Final cat.", "Next step"],
                   rows, [9, 10, 10, 18, 17, 14, 17, 13, 12, 12, 42]),
               Spacer(1, 3),
-              P(f"<b>Design basis against experience.</b> The observed mean volume loss is far below the design value "
+              P(f"<b>Design basis against experience.</b> The mean volume loss in S5 is far below the design value "
                 f"({c['vl_mean_kf']}% against {c['vl_design_kf']}% in Kallang Formation). Sampling volume loss from a lognormal matched to "
                 f"the published mean and 95% value, and K across a stated range ({c['n_mc']} samples), the probability that a shallow-founded "
                 f"building reaches Stage 2 category 1 or higher is at most {c['max_p_cat1']}% (building {c['max_p_cat1_id']}), and the "
                 f"probability that volume loss exceeds the design value is {c['p_exceed_design_min']}% to {c['p_exceed_design_max']}%. "
-                f"In the sensitivity study {c['tornado_order']}. Building B06 is slight or worse in every sample "
-                "because of its structural-form index alone."),
+                "These may be too low: S7 (Su, Zhang and Goh 2017) reports up to 3% in Kallang Formation on Downtown Line 3, S11 (Goh, Ng and Wong 2016) "
+                "says losses on the North East Line could go up to 5% there and in mixed ground, and "
+                "S5 defines its 95% value as the mean plus 1.645 standard deviations; fitting that standard deviation gives "
+                f"{c['p_exceed_sd_min']}% to {c['p_exceed_sd_max']}% for exceeding the design value. "
+                f"In the sensitivity study {c['tornado_order']}. Buildings {c['index_ids']} are slight or worse in every "
+                "sample because of their structural-form index alone."),
               P(f"<b>Existing tunnel (SYNTHETIC).</b> Free-field settlement at the invert level of an existing tunnel {ext['clear_distance_m']:g} m "
                 f"above the new crowns is {c['et_design']} mm on the design basis, above the {c['et_allow']} mm allowable total movement of "
                 f"LTA's Code of Practice for Railway Protection (S2 Table 2(b)); the steepest gradient along it, 1:{c['et_slope_design']}, is "
@@ -186,7 +190,8 @@ def build(out: Path = OUT) -> int:
                 f"{c['alert_factor']} of it (ASSUMPTION). <b>Back-analysis.</b> From {c['ba_n']} SYNTHETIC readings with {c['ba_sigma']} mm noise the "
                 f"least-squares fit gives V = {c['ba_vl']}% ({c['ba_vl_lo']} to {c['ba_vl_hi']}) and K = {c['ba_k']} ({c['ba_k_lo']} to "
                 f"{c['ba_k_hi']}) for a true {c['ba_true_vl']}% and {c['ba_true_k']}. No marker reaches the work suspension level, but the "
-                f"fitted trough is steeper (1:{c['ba_slope_fit']}) than the design trough (1:{c['ba_slope_design']}); the projection of final "
+                f"fitted trough is slightly steeper (1:{c['ba_slope_fit']}, bootstrap 95% interval 1:{c['ba_slope_lo']} to 1:{c['ba_slope_hi']}) "
+                f"than the design trough (1:{c['ba_slope_design']}); the projection of final "
                 f"settlement reaches the alert level {c['ba_lead']} tunnel diameters of advance before the reading does."),
               img("fig6_backanalysis.png", 150),
               P("Figure 2. Left: one array of SYNTHETIC readings with the fitted, design-basis and expected troughs. Right: the centre-line "

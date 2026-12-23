@@ -44,6 +44,49 @@
    "zone": "Z2"
   },
   {
+   "K": 0.45,
+   "VL_pct": 0.5,
+   "above_tunnel": true,
+   "action": "Stage 3 detailed evaluation (S1 Section 14.3.6); outside this study",
+   "axis_depth_m": 22.6,
+   "cases": {
+    "longitudinal, drive 1 passing": {
+     "eps_max_pct": 0.0103236,
+     "mode": "hogging/bending"
+    },
+    "longitudinal, drive 2 passing": {
+     "eps_max_pct": 0.00485049,
+     "mode": "hogging/bending"
+    },
+    "transverse, both drives": {
+     "eps_max_pct": 0.0151249,
+     "mode": "hogging/bending"
+    },
+    "transverse, first drive only": {
+     "eps_max_pct": 0.0120131,
+     "mode": "hogging/bending"
+    }
+   },
+   "chainage_m": 60.0,
+   "description": "Two-storey masonry shophouse row",
+   "eps_max_pct": 0.0151249,
+   "final_category": 2,
+   "formation": "Old Alluvium (OA)",
+   "foundation": "shallow",
+   "governing_case": "transverse, both drives",
+   "governing_mode": "hogging/bending",
+   "id": "B01",
+   "max_settlement_mm": 9.66328,
+   "max_slope_1_in": 2011.79,
+   "rank": 2,
+   "sensitivity_index_sum": 2,
+   "stage1_negligible": true,
+   "stage2_applicable": true,
+   "stage2_category": 0,
+   "structure": "masonry",
+   "zone": "Z1"
+  },
+  {
    "K": 0.5,
    "VL_pct": 1.2,
    "above_tunnel": true,
@@ -78,7 +121,7 @@
    "id": "B11",
    "max_settlement_mm": 23.8317,
    "max_slope_1_in": 908.602,
-   "rank": 2,
+   "rank": 3,
    "sensitivity_index_sum": 1,
    "stage1_negligible": false,
    "stage2_applicable": true,
@@ -104,8 +147,8 @@
    "id": "B08",
    "max_settlement_mm": 10.6212,
    "max_slope_1_in": 842.562,
-   "rank": 3,
-   "sensitivity_index_sum": 0,
+   "rank": 4,
+   "sensitivity_index_sum": 2,
    "stage1_negligible": false,
    "stage2_applicable": false,
    "stage2_category": null,
@@ -130,7 +173,7 @@
    "id": "B04",
    "max_settlement_mm": 9.73618,
    "max_slope_1_in": 2290.93,
-   "rank": 4,
+   "rank": 5,
    "sensitivity_index_sum": 0,
    "stage1_negligible": true,
    "stage2_applicable": false,
@@ -156,7 +199,7 @@
    "id": "B12",
    "max_settlement_mm": 1.5027,
    "max_slope_1_in": 3127.73,
-   "rank": 5,
+   "rank": 6,
    "sensitivity_index_sum": 0,
    "stage1_negligible": true,
    "stage2_applicable": false,
@@ -199,7 +242,7 @@
    "id": "B05",
    "max_settlement_mm": 6.91051,
    "max_slope_1_in": 2365.58,
-   "rank": 6,
+   "rank": 7,
    "sensitivity_index_sum": 1,
    "stage1_negligible": true,
    "stage2_applicable": true,
@@ -242,7 +285,7 @@
    "id": "B09",
    "max_settlement_mm": 13.5902,
    "max_slope_1_in": 1031.61,
-   "rank": 7,
+   "rank": 8,
    "sensitivity_index_sum": 0,
    "stage1_negligible": false,
    "stage2_applicable": true,
@@ -285,7 +328,7 @@
    "id": "B10",
    "max_settlement_mm": 13.6235,
    "max_slope_1_in": 969.3,
-   "rank": 8,
+   "rank": 9,
    "sensitivity_index_sum": 0,
    "stage1_negligible": false,
    "stage2_applicable": true,
@@ -328,56 +371,13 @@
    "id": "B07",
    "max_settlement_mm": 29.0143,
    "max_slope_1_in": 776.043,
-   "rank": 9,
+   "rank": 10,
    "sensitivity_index_sum": 0,
    "stage1_negligible": false,
    "stage2_applicable": true,
    "stage2_category": 0,
    "structure": "framed",
    "zone": "Z2"
-  },
-  {
-   "K": 0.45,
-   "VL_pct": 0.5,
-   "above_tunnel": true,
-   "action": "None: negligible at Stage 1",
-   "axis_depth_m": 22.6,
-   "cases": {
-    "longitudinal, drive 1 passing": {
-     "eps_max_pct": 0.0103236,
-     "mode": "hogging/bending"
-    },
-    "longitudinal, drive 2 passing": {
-     "eps_max_pct": 0.00485049,
-     "mode": "hogging/bending"
-    },
-    "transverse, both drives": {
-     "eps_max_pct": 0.0151249,
-     "mode": "hogging/bending"
-    },
-    "transverse, first drive only": {
-     "eps_max_pct": 0.0120131,
-     "mode": "hogging/bending"
-    }
-   },
-   "chainage_m": 60.0,
-   "description": "Two-storey masonry shophouse row",
-   "eps_max_pct": 0.0151249,
-   "final_category": 0,
-   "formation": "Old Alluvium (OA)",
-   "foundation": "shallow",
-   "governing_case": "transverse, both drives",
-   "governing_mode": "hogging/bending",
-   "id": "B01",
-   "max_settlement_mm": 9.66328,
-   "max_slope_1_in": 2011.79,
-   "rank": 10,
-   "sensitivity_index_sum": 0,
-   "stage1_negligible": true,
-   "stage2_applicable": true,
-   "stage2_category": 0,
-   "structure": "masonry",
-   "zone": "Z1"
   },
   {
    "K": 0.45,
@@ -641,6 +641,49 @@
   },
   {
    "K": 0.45,
+   "VL_pct": 1.0,
+   "above_tunnel": true,
+   "action": "Stage 3 detailed evaluation (S1 Section 14.3.6); outside this study",
+   "axis_depth_m": 22.6,
+   "cases": {
+    "longitudinal, drive 1 passing": {
+     "eps_max_pct": 0.0206471,
+     "mode": "hogging/bending"
+    },
+    "longitudinal, drive 2 passing": {
+     "eps_max_pct": 0.00970097,
+     "mode": "hogging/bending"
+    },
+    "transverse, both drives": {
+     "eps_max_pct": 0.0302497,
+     "mode": "hogging/bending"
+    },
+    "transverse, first drive only": {
+     "eps_max_pct": 0.0240262,
+     "mode": "hogging/bending"
+    }
+   },
+   "chainage_m": 60.0,
+   "description": "Two-storey masonry shophouse row",
+   "eps_max_pct": 0.0302497,
+   "final_category": 2,
+   "formation": "Old Alluvium (OA)",
+   "foundation": "shallow",
+   "governing_case": "transverse, both drives",
+   "governing_mode": "hogging/bending",
+   "id": "B01",
+   "max_settlement_mm": 19.3266,
+   "max_slope_1_in": 1005.89,
+   "rank": 4,
+   "sensitivity_index_sum": 2,
+   "stage1_negligible": false,
+   "stage2_applicable": true,
+   "stage2_category": 0,
+   "structure": "masonry",
+   "zone": "Z1"
+  },
+  {
+   "K": 0.45,
    "VL_pct": 3.0,
    "above_tunnel": false,
    "action": "Stage 3 detailed evaluation (S1 Section 14.3.8, mixed foundations); outside this study",
@@ -657,8 +700,8 @@
    "id": "B08",
    "max_settlement_mm": 21.2424,
    "max_slope_1_in": 421.281,
-   "rank": 4,
-   "sensitivity_index_sum": 0,
+   "rank": 5,
+   "sensitivity_index_sum": 2,
    "stage1_negligible": false,
    "stage2_applicable": false,
    "stage2_category": null,
@@ -683,7 +726,7 @@
    "id": "B04",
    "max_settlement_mm": 19.4724,
    "max_slope_1_in": 1145.46,
-   "rank": 5,
+   "rank": 6,
    "sensitivity_index_sum": 0,
    "stage1_negligible": false,
    "stage2_applicable": false,
@@ -709,7 +752,7 @@
    "id": "B12",
    "max_settlement_mm": 3.75675,
    "max_slope_1_in": 1251.09,
-   "rank": 6,
+   "rank": 7,
    "sensitivity_index_sum": 0,
    "stage1_negligible": true,
    "stage2_applicable": false,
@@ -752,7 +795,7 @@
    "id": "B10",
    "max_settlement_mm": 34.0588,
    "max_slope_1_in": 387.72,
-   "rank": 7,
+   "rank": 8,
    "sensitivity_index_sum": 0,
    "stage1_negligible": false,
    "stage2_applicable": true,
@@ -795,7 +838,7 @@
    "id": "B07",
    "max_settlement_mm": 58.0286,
    "max_slope_1_in": 388.021,
-   "rank": 8,
+   "rank": 9,
    "sensitivity_index_sum": 0,
    "stage1_negligible": false,
    "stage2_applicable": true,
@@ -838,51 +881,8 @@
    "id": "B05",
    "max_settlement_mm": 13.821,
    "max_slope_1_in": 1182.79,
-   "rank": 9,
-   "sensitivity_index_sum": 1,
-   "stage1_negligible": false,
-   "stage2_applicable": true,
-   "stage2_category": 0,
-   "structure": "masonry",
-   "zone": "Z1"
-  },
-  {
-   "K": 0.45,
-   "VL_pct": 1.0,
-   "above_tunnel": true,
-   "action": "None: low risk at Stage 2",
-   "axis_depth_m": 22.6,
-   "cases": {
-    "longitudinal, drive 1 passing": {
-     "eps_max_pct": 0.0206471,
-     "mode": "hogging/bending"
-    },
-    "longitudinal, drive 2 passing": {
-     "eps_max_pct": 0.00970097,
-     "mode": "hogging/bending"
-    },
-    "transverse, both drives": {
-     "eps_max_pct": 0.0302497,
-     "mode": "hogging/bending"
-    },
-    "transverse, first drive only": {
-     "eps_max_pct": 0.0240262,
-     "mode": "hogging/bending"
-    }
-   },
-   "chainage_m": 60.0,
-   "description": "Two-storey masonry shophouse row",
-   "eps_max_pct": 0.0302497,
-   "final_category": 0,
-   "formation": "Old Alluvium (OA)",
-   "foundation": "shallow",
-   "governing_case": "transverse, both drives",
-   "governing_mode": "hogging/bending",
-   "id": "B01",
-   "max_settlement_mm": 19.3266,
-   "max_slope_1_in": 1005.89,
    "rank": 10,
-   "sensitivity_index_sum": 0,
+   "sensitivity_index_sum": 1,
    "stage1_negligible": false,
    "stage2_applicable": true,
    "stage2_category": 0,
@@ -1064,6 +1064,49 @@
    "zone": "Z2"
   },
   {
+   "K": 0.45,
+   "VL_pct": 0.23,
+   "above_tunnel": true,
+   "action": "Stage 3 detailed evaluation (S1 Section 14.3.6); outside this study",
+   "axis_depth_m": 22.6,
+   "cases": {
+    "longitudinal, drive 1 passing": {
+     "eps_max_pct": 0.00474884,
+     "mode": "hogging/bending"
+    },
+    "longitudinal, drive 2 passing": {
+     "eps_max_pct": 0.00223122,
+     "mode": "hogging/bending"
+    },
+    "transverse, both drives": {
+     "eps_max_pct": 0.00695744,
+     "mode": "hogging/bending"
+    },
+    "transverse, first drive only": {
+     "eps_max_pct": 0.00552603,
+     "mode": "hogging/bending"
+    }
+   },
+   "chainage_m": 60.0,
+   "description": "Two-storey masonry shophouse row",
+   "eps_max_pct": 0.00695744,
+   "final_category": 2,
+   "formation": "Old Alluvium (OA)",
+   "foundation": "shallow",
+   "governing_case": "transverse, both drives",
+   "governing_mode": "hogging/bending",
+   "id": "B01",
+   "max_settlement_mm": 4.44511,
+   "max_slope_1_in": 4373.45,
+   "rank": 2,
+   "sensitivity_index_sum": 2,
+   "stage1_negligible": true,
+   "stage2_applicable": true,
+   "stage2_category": 0,
+   "structure": "masonry",
+   "zone": "Z1"
+  },
+  {
    "K": 0.5,
    "VL_pct": 0.55,
    "above_tunnel": true,
@@ -1098,7 +1141,7 @@
    "id": "B11",
    "max_settlement_mm": 10.9229,
    "max_slope_1_in": 1982.4,
-   "rank": 2,
+   "rank": 3,
    "sensitivity_index_sum": 1,
    "stage1_negligible": false,
    "stage2_applicable": true,
@@ -1124,8 +1167,8 @@
    "id": "B08",
    "max_settlement_mm": 4.95655,
    "max_slope_1_in": 1805.49,
-   "rank": 3,
-   "sensitivity_index_sum": 0,
+   "rank": 4,
+   "sensitivity_index_sum": 2,
    "stage1_negligible": true,
    "stage2_applicable": false,
    "stage2_category": null,
@@ -1150,7 +1193,7 @@
    "id": "B04",
    "max_settlement_mm": 4.47864,
    "max_slope_1_in": 4980.28,
-   "rank": 4,
+   "rank": 5,
    "sensitivity_index_sum": 0,
    "stage1_negligible": true,
    "stage2_applicable": false,
@@ -1176,7 +1219,7 @@
    "id": "B12",
    "max_settlement_mm": 0.688738,
    "max_slope_1_in": 6824.13,
-   "rank": 5,
+   "rank": 6,
    "sensitivity_index_sum": 0,
    "stage1_negligible": true,
    "stage2_applicable": false,
@@ -1219,7 +1262,7 @@
    "id": "B05",
    "max_settlement_mm": 3.17883,
    "max_slope_1_in": 5142.56,
-   "rank": 6,
+   "rank": 7,
    "sensitivity_index_sum": 1,
    "stage1_negligible": true,
    "stage2_applicable": true,
@@ -1262,7 +1305,7 @@
    "id": "B09",
    "max_settlement_mm": 6.22886,
    "max_slope_1_in": 2250.78,
-   "rank": 7,
+   "rank": 8,
    "sensitivity_index_sum": 0,
    "stage1_negligible": true,
    "stage2_applicable": true,
@@ -1305,7 +1348,7 @@
    "id": "B10",
    "max_settlement_mm": 6.24411,
    "max_slope_1_in": 2114.84,
-   "rank": 8,
+   "rank": 9,
    "sensitivity_index_sum": 0,
    "stage1_negligible": true,
    "stage2_applicable": true,
@@ -1348,56 +1391,13 @@
    "id": "B07",
    "max_settlement_mm": 13.54,
    "max_slope_1_in": 1662.95,
-   "rank": 9,
+   "rank": 10,
    "sensitivity_index_sum": 0,
    "stage1_negligible": false,
    "stage2_applicable": true,
    "stage2_category": 0,
    "structure": "framed",
    "zone": "Z2"
-  },
-  {
-   "K": 0.45,
-   "VL_pct": 0.23,
-   "above_tunnel": true,
-   "action": "None: negligible at Stage 1",
-   "axis_depth_m": 22.6,
-   "cases": {
-    "longitudinal, drive 1 passing": {
-     "eps_max_pct": 0.00474884,
-     "mode": "hogging/bending"
-    },
-    "longitudinal, drive 2 passing": {
-     "eps_max_pct": 0.00223122,
-     "mode": "hogging/bending"
-    },
-    "transverse, both drives": {
-     "eps_max_pct": 0.00695744,
-     "mode": "hogging/bending"
-    },
-    "transverse, first drive only": {
-     "eps_max_pct": 0.00552603,
-     "mode": "hogging/bending"
-    }
-   },
-   "chainage_m": 60.0,
-   "description": "Two-storey masonry shophouse row",
-   "eps_max_pct": 0.00695744,
-   "final_category": 0,
-   "formation": "Old Alluvium (OA)",
-   "foundation": "shallow",
-   "governing_case": "transverse, both drives",
-   "governing_mode": "hogging/bending",
-   "id": "B01",
-   "max_settlement_mm": 4.44511,
-   "max_slope_1_in": 4373.45,
-   "rank": 10,
-   "sensitivity_index_sum": 0,
-   "stage1_negligible": true,
-   "stage2_applicable": true,
-   "stage2_category": 0,
-   "structure": "masonry",
-   "zone": "Z1"
   },
   {
    "K": 0.45,
@@ -1531,8 +1531,8 @@
  ],
  "sagging_compression_variant": [
   {
-   "action": "None: low risk at Stage 2",
-   "action_variant": "None: low risk at Stage 2",
+   "action": "Stage 3 detailed evaluation (S1 Section 14.3.6); outside this study",
+   "action_variant": "Stage 3 detailed evaluation (S1 Section 14.3.6); outside this study",
    "eps_max_pct": 0.0302497,
    "eps_max_pct_variant": 0.0302497,
    "governing_mode_variant": "hogging/bending",

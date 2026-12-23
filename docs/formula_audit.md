@@ -55,7 +55,7 @@ in tension; sagging = ground surface concave upwards.
 | 28a | `screening.tunnel_under_footprint` | any part of y0 - D/2 to y0 + D/2 under the footprint | S1 Section 13.4.9 ("directly or partially underneath any part of a building") | `test_tunnel_under_footprint_counts_partial_overlap`, `test_approach_arrays_before_buildings_over_a_tunnel` | The first version asked for the centre line to be under the footprint, which missed B02 and B06. |
 | 28b | `screening.existing_tunnel_check` | largest free-field settlement and gradient at the invert of the existing tunnel against 15 mm and 1:1000 | S2 Table 2(b); S4 Eq. 7-8 for the trough at depth | `test_existing_tunnel_check` | A proxy: the existing tunnel is assumed to follow the free-field ground. Only the gradient part of "15 mm or 1:1000, whichever is lesser" is checked. |
 | 29 | `screening.stage2_cases` | first drive alone, both drives, each face passing | S3 section 2.4 | `test_stage2_cases_first_drive_can_govern` | S3 notes one tunnel can be worse than the pair; building B07 is such a case. |
-| 30 | `uncertainty.lognormal_params` | sigma = z95 - sqrt(z95^2 - 2 ln(q95/mean)) | algebra | `test_lognormal_matches_mean_and_95th_percentile` | Shape is an ASSUMPTION; the two moments are from S5 Table 2. |
+| 30 | `uncertainty.lognormal_params` | sigma = z95 - sqrt(z95^2 - 2 ln(q95/mean)) | algebra | `test_lognormal_matches_mean_and_95th_percentile` | Shape is an ASSUMPTION; the mean and 95% value are from S5 Table 2. Item 14 below gives the other reading of the 95% value. |
 | 31 | `uncertainty.characteristic_value` | mean + t sd | S5 section 4.5.1 | `test_characteristic_volume_loss_worked_example` | Reproduces the worked example in S5 (0.7%). |
 | 32 | `monitoring.review_levels` | work suspension = design-basis prediction (with a floor); alert = factor x that | S1 Cl. 13.7.3-13.7.4 for the definitions | `test_review_levels`, `test_every_instrument_has_consistent_review_levels` | S1 gives no ratio; the factor 0.7, the floor and the heave levels are ASSUMPTIONS. |
 | 33 | `monitoring.classify_reading` | settlement and heave judged against their own levels; reaching a level counts | S1 Cl. 13.7.6 to 13.7.8 | `test_classify_reading_settlement_and_heave`, `test_classify_reading_uses_the_right_level_for_each_direction` | |
@@ -118,6 +118,13 @@ matched. Four statements (F125 to F128) were added from these readings, so the f
 12. **Drift tests.** The mutation harness was written to leave out "golden" tests, but none was marked. Tests that
     compare committed files with a fresh run (results, CSV tables, README, technical note, workbook) are now marked
     and left out, so that every kill comes from an independent expectation.
+
+13. **Structural-form index (2026-12-23).** S1 Table 14.3 gives index 2 to "shophouses on shallow foundations abutting
+    each other" and to buildings on mixed foundations. B06 had it; the shophouse row B01 and the mixed-foundation block
+    B08 had 0. With the index, B01 goes from low risk to Stage 3; the next step of B08 does not change.
+14. **The 95% value in S5 (2026-12-23).** S5 section 4.5.1 defines it as mean + 1.645 standard deviations. The Monte
+    Carlo run treats it as the 95th percentile of a lognormal, which gives a shorter tail; the README now states the
+    chance of exceeding the design volume loss under both readings.
 
 ## Known limits of superposition and of the longitudinal curve
 

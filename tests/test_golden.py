@@ -86,6 +86,15 @@ def test_meta_matches_the_inputs(scn):
     assert (meta["seed"], meta["workbook_building"]) == (scn["assumptions"]["random_seed"]["value"], pipeline.WORKBOOK_BUILDING)
 
 
+def test_reported_test_and_mutant_counts_are_current():
+    """The README takes both counts from mutation.json, which only a full mutation run rewrites."""
+    import mutate
+
+    record = committed("mutation.json")
+    assert record["tests_collected"] == mutate.collected()
+    assert record["n_mutants"] == record["final"]["total"] == len(mutate.MUTANTS)
+
+
 def test_csv_tables_match_a_fresh_run(core):
     for name, rows in (("instruments.csv", pipeline.instrument_rows(core["instruments"])),
                        ("screening_design_basis.csv", pipeline.screening_rows(core["screening"]["design"]))):
