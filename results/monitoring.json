@@ -139,7 +139,7 @@
     -5.0
    ],
    "markers": 3,
-   "rank": 10,
+   "rank": 4,
    "real_time": true,
    "tensile_strain_monitoring": false
   },
@@ -178,7 +178,7 @@
     25.0
    ],
    "markers": 4,
-   "rank": 5,
+   "rank": 6,
    "real_time": true,
    "tensile_strain_monitoring": false
   },
@@ -191,7 +191,7 @@
     36.0
    ],
    "markers": 3,
-   "rank": 9,
+   "rank": 10,
    "real_time": false,
    "tensile_strain_monitoring": false
   },
@@ -218,7 +218,7 @@
     18.0
    ],
    "markers": 4,
-   "rank": 8,
+   "rank": 9,
    "real_time": true,
    "tensile_strain_monitoring": false
   },
@@ -230,7 +230,7 @@
     50.0
    ],
    "markers": 2,
-   "rank": 4,
+   "rank": 5,
    "real_time": false,
    "tensile_strain_monitoring": false
   },
@@ -256,7 +256,7 @@
     -15.0
    ],
    "markers": 3,
-   "rank": 7,
+   "rank": 8,
    "real_time": false,
    "tensile_strain_monitoring": false
   },
@@ -282,7 +282,7 @@
     60.0
    ],
    "markers": 2,
-   "rank": 6,
+   "rank": 7,
    "real_time": false,
    "tensile_strain_monitoring": false
   },

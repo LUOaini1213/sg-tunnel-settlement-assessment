@@ -11,6 +11,10 @@
      0.231536,
      0.396527
     ],
+    "max_slope_1_in": [
+     3453.53,
+     9558.39
+    ],
     "n": 400
    },
    "centre_marker": {
@@ -160,6 +164,7 @@
    },
    "max_slope_design_1_in": 1294.02,
    "max_slope_fitted_1_in": 5562.17,
+   "max_slope_true_1_in": 4907.68,
    "offsets_m": [
     -34.5,
     -23.0,
@@ -233,6 +238,10 @@
     "VL": [
      2.12479,
      2.25926
+    ],
+    "max_slope_1_in": [
+     449.123,
+     505.661
     ],
     "n": 400
    },
@@ -383,6 +392,7 @@
    },
    "max_slope_design_1_in": 517.194,
    "max_slope_fitted_1_in": 477.471,
+   "max_slope_true_1_in": 497.635,
    "offsets_m": [
     -34.0,
     -22.667,

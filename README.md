@@ -22,30 +22,35 @@ imitate a consultant's design report.
 
 ## Headline results
 
-- **Sources first.** 128 statements were recorded with a locator and a supporting quotation from
-  13 public documents opened on 2026-11-24; 115 are marked VERIFIED (the quotation was
-  matched against the text of the opened document) and 13 UNVERIFIED (primary papers that could not
-  be opened and are relied on only as reported by an opened source). See [docs/reference_sheet.md](docs/reference_sheet.md).
+- **Sources first.** 128 statements were recorded. 115 are marked VERIFIED: each has a locator and a
+  quotation matched against the text of one of 13 public documents opened on 2026-11-24. The other
+  13 are UNVERIFIED and have no quotation: primary papers that could not be opened and are relied on only
+  as reported by an opened source. See [docs/reference_sheet.md](docs/reference_sheet.md).
   The current LTA edition is Revision A3 (December 2025); it sends a building to detailed evaluation from
   category "slight", one category earlier than the 2019 revision.
 - **Verification.** 13 published values or closed-form identities are reproduced to stated tolerances
   ([table below](#verification)), including the LTA formula coefficient 0.0031, Peck's properties of the error
   curve, and the four boundaries of the published damage chart for a building with length equal to height.
 - **Design-basis screening.** With LTA's typical trough width and volume loss, 2 of the
-  13 SYNTHETIC buildings are negligible at Stage 1, 5 are low risk at Stage 2, and
-  6 need work this study cannot do: 3 on shallow foundations go to Stage 3 detailed
+  13 SYNTHETIC buildings stop at Stage 1 as negligible, 4 are low risk at Stage 2, and
+  7 need work this study cannot do: 4 on shallow foundations go to Stage 3 detailed
   evaluation, 1 on mixed foundations goes to Stage 3, and 2 on piles need a pile assessment.
   The largest predicted tensile strain is 0.098% (building B09).
-- **Design basis against experience.** Published records from recent Singapore drives give much lower volume
-  losses than the design values (mean 0.55% against 3.0% in Kallang Formation). Sampling
-  those records, the chance that any one shallow-founded building reaches Stage 2 category "very slight" or
-  higher is at most 1.6% (building B09); the chance that volume loss exceeds the design
-  value is 0.04% to 0.27% depending on the ground zone. These probabilities
-  depend on an assumed distribution shape and exclude stoppages; they are not risk figures for any project.
+- **Design basis against experience.** One paper on recent Singapore drives (S5) gives much lower volume losses
+  than the design values (Kallang Formation: mean 0.55%, 95% value 1.2%, design 3.0%).
+  Sampling a lognormal fitted to that paper's mean and 95% value, the highest chance for a single shallow-founded
+  building of reaching Stage 2 category "very slight" or higher is 1.6% (building B09); the chance
+  that volume loss exceeds the design value is 0.04% to 0.27% depending on the ground zone.
+- **Those probabilities may be too low.** Another opened paper (S7) reports Kallang Formation volume losses as
+  high as 3% on Downtown Line 3 and quotes 1.4 to 4% for the North East Line; with the design K, building
+  B09 reaches category 1 at about 1.5%. S5 also defines its 95% value as the mean plus 1.645 standard deviations,
+  not as a percentile. Fitting that standard deviation instead gives 0.16% to 0.45% for exceeding the
+  design value. The figures depend on the assumed shape and exclude stoppages; they are not risk figures for any project.
 - **What drives the answer.** In the sensitivity study for building B06, volume loss dominates, then the trough width parameter K, then tunnel depth. Its
   maximum tensile strain moves from 0.005% to 0.032% across the 5th to 95th percentile
   of volume loss. The sensitivity indices for building form and condition can decide the outcome on their own:
-  building B06 is "slight" or worse in every sample because of its structural-form index, whatever the ground does.
+  buildings B01 and B06, abutting shophouses, are "slight" or worse in every sample because of the structural-form
+  index the CDC gives them (Table 14.3), whatever the ground does.
 - **A choice the method leaves open.** Eq. 9 and 10 of Mair, Taylor and Burland (1996) let a compressive average
   horizontal strain in a sagging span offset the bending strain. Setting it to zero instead, a cautious reading,
   raises building B11 from Stage 2 category 1 to 2 and changes no next step (B11 already goes to Stage 3 detailed evaluation for another reason). The largest strain changes for 2 of 10 buildings (table below).
@@ -63,9 +68,10 @@ imitate a consultant's design report.
   alert factor of 0.7 is an ASSUMPTION.
 - **Back-analysis.** From 22 SYNTHETIC marker readings with 1 mm noise, the fit returns volume
   loss 2.19% (95% interval 2.12 to 2.26) and K 0.411 (0.395 to 0.426) for a
-  true 2.2% and 0.42. No marker reaches the work suspension level, yet the fitted trough is
-  narrower and therefore steeper (1:477) than the design trough (1:517): a check
-  on settlement alone would have missed that. The reading on the centre line reaches the alert level
+  true 2.2% and 0.42. 9 markers reach the alert level and none the work suspension level, yet
+  the fitted trough is narrower and slightly steeper (1:477, bootstrap 95% interval 1:449 to
+  1:506) than the design trough (1:517), which the settlement levels do not show. The margin is
+  small: the true trough behind the readings is 1:498. The reading on the centre line reaches the alert level
   when the face is 1.5 tunnel diameters past the array; the final settlement projected from the partial readings reaches it
   when the face is still 0.5 tunnel diameters short of the array, 2 tunnel diameters of advance earlier.
 - **An estimator compared.** On repeated SYNTHETIC arrays, a straight-line fit to the logarithm of the readings
@@ -76,7 +82,7 @@ imitate a consultant's design report.
 - **A bug the cross-check caught.** The first draft of the Excel workbook returned a settlement of about
   1,800 km: in Excel `-x^2` means `(-x)^2`. The test that recalculates the workbook and compares it with Python
   found it.
-- **Tests.** 201 tests. Hand-written mutation testing (one plausible error planted at a time, such as a
+- **Tests.** 205 tests. Hand-written mutation testing (one plausible error planted at a time, such as a
   wrong sign, i in place of z0 or the neutral axis in the wrong place) killed 108 of
   117 on the first run. The final review added 42 mutants, of which
   40 were killed on their first run; after tests were written for the survivors,
@@ -89,7 +95,7 @@ imitate a consultant's design report.
 | Output | File |
 |---|---|
 | Four-page technical note (method, verification, results, limits) | [docs/technical_note.pdf](docs/technical_note.pdf) |
-| Sourced reference sheet (128 statements with quotations) | [docs/reference_sheet.md](docs/reference_sheet.md), [data/facts.csv](data/facts.csv) |
+| Sourced reference sheet (128 statements, 115 with quotations) | [docs/reference_sheet.md](docs/reference_sheet.md), [data/facts.csv](data/facts.csv) |
 | Sources, access dates and terms | [DATA_SOURCES.md](DATA_SOURCES.md) |
 | Formula-by-formula audit against the sources | [docs/formula_audit.md](docs/formula_audit.md) |
 | Excel workbook with live formulas (trough and one Stage 2 check) | [workbook/trough_and_stage2.xlsx](workbook/trough_and_stage2.xlsx) |
@@ -130,7 +136,7 @@ tension ahead of the face and in sagging and compression behind it.
 
 ## Verification
 
-Published values reproduced by the code. Source IDs are listed in [DATA_SOURCES.md](DATA_SOURCES.md). The same
+Published values and closed-form identities reproduced by the code. Source IDs are listed in [DATA_SOURCES.md](DATA_SOURCES.md). The same
 checks are tests in `tests/test_published.py`.
 
 | ID | Quantity | Source | Published | This code | Tolerance |
@@ -177,13 +183,13 @@ Design basis means the typical K and V of CDC Table 14.1 for the ground zone: Ol
 | 1 | B06 Abutting masonry shophouses | Z2 | shallow | 49.8 | 1:398 | go on | 0.079 | transverse, both drives (hogging/bending) | 2 Slight | 2 | 4 Severe | Stage 3 detailed evaluation (S1 Section 14.3.6); outside this study |
 | 2 | B09 Two-storey masonry terrace | Z3 | shallow | 34.0 | 1:413 | go on | 0.098 | transverse, both drives (hogging/bending) | 2 Slight | 0 | 2 Slight | Stage 3 detailed evaluation (S1 Section 14.3.6); outside this study |
 | 3 | B11 Old masonry workshop in poor condition | Z3 | shallow | 59.6 | 1:363 | go on | 0.056 | longitudinal, drive 1 passing (hogging/bending) | 1 Very Slight | 1 | 2 Slight | Stage 3 detailed evaluation (S1 Section 14.3.9, poor existing condition); outside this study |
-| 4 | B08 Framed block with extension on mixed foundations | Z2 | mixed | 21.2 | 1:421 | go on | - | - | - | 0 | - | Stage 3 detailed evaluation (S1 Section 14.3.8, mixed foundations); outside this study |
-| 5 | B04 Nine-storey framed block on bored piles | Z1 | piled | 19.5 | 1:1145 | go on | - | - | - | 0 | - | Pile assessment (S1 Section 14.3.7); outside this study |
-| 6 | B12 Twelve-storey framed tower on piles | Z3 | piled | 3.8 | 1:1251 | negligible | - | - | - | 0 | - | Pile assessment (S1 Section 14.3.7); outside this study |
-| 7 | B10 Five-storey framed block on footings | Z3 | shallow | 34.1 | 1:388 | go on | 0.073 | transverse, both drives (hogging/diagonal) | 1 Very Slight | 0 | 1 Very Slight | None: low risk at Stage 2 |
-| 8 | B07 Three-storey framed building on a raft | Z2 | shallow | 58.0 | 1:388 | go on | 0.054 | transverse, first drive only (hogging/diagonal) | 1 Very Slight | 0 | 1 Very Slight | None: low risk at Stage 2 |
-| 9 | B05 Masonry hall with brittle finishes | Z1 | shallow | 13.8 | 1:1183 | go on | 0.032 | transverse, both drives (hogging/bending) | 0 Negligible | 1 | 1 Very Slight | None: low risk at Stage 2 |
-| 10 | B01 Two-storey masonry shophouse row | Z1 | shallow | 19.3 | 1:1006 | go on | 0.030 | transverse, both drives (hogging/bending) | 0 Negligible | 0 | 0 Negligible | None: low risk at Stage 2 |
+| 4 | B01 Two-storey masonry shophouse row | Z1 | shallow | 19.3 | 1:1006 | go on | 0.030 | transverse, both drives (hogging/bending) | 0 Negligible | 2 | 2 Slight | Stage 3 detailed evaluation (S1 Section 14.3.6); outside this study |
+| 5 | B08 Framed block with extension on mixed foundations | Z2 | mixed | 21.2 | 1:421 | go on | - | - | - | 2 | - | Stage 3 detailed evaluation (S1 Section 14.3.8, mixed foundations); outside this study |
+| 6 | B04 Nine-storey framed block on bored piles | Z1 | piled | 19.5 | 1:1145 | go on | - | - | - | 0 | - | Pile assessment (S1 Section 14.3.7); outside this study |
+| 7 | B12 Twelve-storey framed tower on piles | Z3 | piled | 3.8 | 1:1251 | negligible | - | - | - | 0 | - | Pile assessment (S1 Section 14.3.7); outside this study |
+| 8 | B10 Five-storey framed block on footings | Z3 | shallow | 34.1 | 1:388 | go on | 0.073 | transverse, both drives (hogging/diagonal) | 1 Very Slight | 0 | 1 Very Slight | None: low risk at Stage 2 |
+| 9 | B07 Three-storey framed building on a raft | Z2 | shallow | 58.0 | 1:388 | go on | 0.054 | transverse, first drive only (hogging/diagonal) | 1 Very Slight | 0 | 1 Very Slight | None: low risk at Stage 2 |
+| 10 | B05 Masonry hall with brittle finishes | Z1 | shallow | 13.8 | 1:1183 | go on | 0.032 | transverse, both drives (hogging/bending) | 0 Negligible | 1 | 1 Very Slight | None: low risk at Stage 2 |
 | 11 | B02 Four-storey framed block on footings | Z1 | shallow | 15.9 | 1:1042 | go on | 0.025 | transverse, both drives (hogging/diagonal) | 0 Negligible | 0 | 0 Negligible | None: low risk at Stage 2 |
 | 12 | B03 Two-storey masonry house | Z1 | shallow | 1.5 | 1:3471 | negligible | 0.018 | transverse, both drives (hogging/bending) | 0 Negligible | 0 | 0 Negligible | None: negligible at Stage 1 |
 | 13 | B13 Single-storey masonry pavilion | Z3 | shallow | 0.1 | 1:41482 | negligible | 0.000 | longitudinal, drive 2 passing (hogging/bending) | 0 Negligible | 0 | 0 Negligible | None: negligible at Stage 1 |
@@ -225,7 +231,7 @@ compressive average strain set to zero in sagging spans. Only buildings whose re
 
 | Building | Zone | Settlement 5th / 50th / 95th percentile (mm) | Not negligible at Stage 1 (%) | Stage 2 category 1 or higher (%) | Stage 2 category 2 or higher (%) | Final category 2 or higher (%) |
 |---|---|---|---|---|---|---|
-| B01 | Z1 | 1.5 / 3.7 / 9.4 | 3.91 (3.55 to 4.31) | 0.01 (0.00 to 0.06) | 0.00 (0.00 to 0.04) | 0.00 (0.00 to 0.04) |
+| B01 | Z1 | 1.5 / 3.7 / 9.4 | 3.91 (3.55 to 4.31) | 0.01 (0.00 to 0.06) | 0.00 (0.00 to 0.04) | 100.00 (99.96 to 100.00) |
 | B02 | Z1 | 1.2 / 3.1 / 7.8 | 1.78 (1.54 to 2.06) | 0.01 (0.00 to 0.06) | 0.00 (0.00 to 0.04) | 0.00 (0.00 to 0.04) |
 | B03 | Z1 | 0.1 / 0.3 / 1.0 | 0.00 (0.00 to 0.04) | 0.00 (0.00 to 0.04) | 0.00 (0.00 to 0.04) | 0.00 (0.00 to 0.04) |
 | B04 | Z1 | 1.5 / 3.7 / 9.4 | 4.02 (3.65 to 4.42) | not screened | not screened | not screened |
@@ -331,6 +337,12 @@ The method assumes the building has no stiffness and follows the free-field grou
   tunnelling; closed-face machines develop less settlement at the face.
 - The subsurface relation was published for tunnels in clay; it is applied here to a stylised Old Alluvium zone
   with a scaling that is an assumption.
+- The monitoring counts apply CDC Section 13.4.9 and the 0.1% strain threshold of Cl. 13.4.7.2 only. The CDC also asks
+  for real-time monitoring of structures on mixed foundations over soft soil and of operating railways nearby
+  (Cl. 13.4.11.1), and for strain monitoring of buildings given protection works, so B08, the existing tunnel and the
+  Stage 3 buildings could add to them.
+- The CDC sends monuments and conservation buildings straight to Stage 3 (Section 14.3.8). None of the invented
+  buildings is taken to be one, and the code has no input for it.
 - Stage 3 evaluation, pile assessment, utilities, and protective works are outside the study.
 - Deep excavations are not covered, and neither is the condition of tunnel linings. The Clough and O'Rourke paper on
   excavation movements was not opened, so no value from it is used.
@@ -356,7 +368,7 @@ SYNTHETIC (invented for this study).
 | Review levels of each instrument | DERIVED | Design-basis prediction and the alert factor |
 | Excavated diameter 6.6 m | ILLUSTRATIVE | S1 Table 14.1 gives typical K and V for tunnels up to 6.6 m excavated diameter |
 | Alignment (900 m, twin tunnels 15 m apart, axis 20 to 26 m deep), three ground zones along it | SYNTHETIC | inputs/scenario.json |
-| Thirteen buildings: position, size, structure, foundation, sensitivity indices | SYNTHETIC | inputs/buildings.csv |
+| Thirteen buildings: position, size, structure, foundation, sensitivity indices | SYNTHETIC | inputs/buildings.csv; structural-form index 2 for abutting shophouses (B01, B06) and mixed foundations (B08) follows S1 Table 14.3 |
 | Existing tunnel crossing above the drive | SYNTHETIC | inputs/scenario.json |
 | Settlement-marker readings in the back-analysis | SYNTHETIC | Generated from the Gaussian trough plus noise, seed fixed |
 | Alert level as a fraction of the work suspension level: 0.7 | ASSUMPTION | Alert level set at 70% of the work suspension level. S1 Cl. 13.7 defines the two levels but gives no ratio. |
@@ -384,7 +396,7 @@ python -m venv .venv
 python -m tunnelscreen.pipeline          (rebuild results/, figures and the workbook; about two minutes)
 python scripts/build_docs.py             (README, DATA_SOURCES and reference sheet)
 python scripts/build_note.py             (four-page technical note)
-python -m pytest -q                      (201 tests, about a minute)
+python -m pytest -q                      (205 tests, about a minute)
 python scripts/mutate.py --record final  (mutation testing, about half an hour)
 ```
 

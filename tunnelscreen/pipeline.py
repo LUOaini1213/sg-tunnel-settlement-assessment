@@ -136,6 +136,7 @@ def backanalysis_demo(scn: dict, plan: dict) -> dict:
             fb = ba.fit_gaussian(y, rb, z0, D, sigma_mm=sigma, start=(fit.VL, fit.K))
             boot.append((fb.VL, fb.K))
         boot = np.array(boot)
+        boot_slope = [gf.max_slope_single(gf.Tunnel(0.0, z0, D, float(v), float(k))) for v, k in boot]
         try:
             ll = ba.fit_loglinear(y, readings, z0, D)
         except ValueError as exc:  # too few usable points
@@ -179,7 +180,8 @@ def backanalysis_demo(scn: dict, plan: dict) -> dict:
             "estimate": {"VL": fit.VL, "K": fit.K, "VL_ci95": list(ci["VL"]), "K_ci95": list(ci["K"]),
                          "se_VL": ci["se_VL"], "se_K": ci["se_K"], "rms_residual_mm": fit.rms_residual_mm},
             "bootstrap_ci95": {"VL": [float(np.percentile(boot[:, 0], 2.5)), float(np.percentile(boot[:, 0], 97.5))],
-                               "K": [float(np.percentile(boot[:, 1], 2.5)), float(np.percentile(boot[:, 1], 97.5))], "n": int(boot.shape[0])},
+                               "K": [float(np.percentile(boot[:, 1], 2.5)), float(np.percentile(boot[:, 1], 97.5))],
+                               "max_slope_1_in": [1.0 / float(np.percentile(boot_slope, 97.5)), 1.0 / float(np.percentile(boot_slope, 2.5))], "n": int(boot.shape[0])},
             "loglinear": ll,
             "design": {"VL": design_vl, "K": design_k}, "expected": {"VL": exp_vl, "K": exp_k},
             "p_vl_exceeds_design": fit.prob_vl_exceeds(design_vl),
@@ -187,6 +189,7 @@ def backanalysis_demo(scn: dict, plan: dict) -> dict:
             "departure_from_expected": {k: dep_expected[k] for k in ("max_abs_z", "chi2", "dof", "p_value", "flagged", "direction")},
             "review_states": {s: states.count(s) for s in ("normal", "alert", "work_suspension")},
             "max_slope_fitted_1_in": 1.0 / gf.max_slope_single(t_fit), "max_slope_design_1_in": 1.0 / gf.max_slope_single(t_des),
+            "max_slope_true_1_in": 1.0 / gf.max_slope_single(gf.Tunnel(0.0, z0, D, c["true_VL"], c["true_K"])),
             "slope_steeper_than_design": gf.max_slope_single(t_fit) > gf.max_slope_single(t_des),
             "centre_marker": {"alert_mm": lv0["alert_mm"], "suspension_mm": lv0["suspension_mm"], "sequence": seq,
                               "first_review_state_at_D": first_alert, "first_suspension_at_D": first_susp,

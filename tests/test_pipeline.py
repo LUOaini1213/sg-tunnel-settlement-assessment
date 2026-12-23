@@ -37,6 +37,20 @@ def test_estimates_and_departure_flags_follow_from_the_readings(scn, demo):
         assert c["max_slope_fitted_1_in"] == pytest.approx(1 / gf.max_slope_single(gf.Tunnel(0.0, z0, D, fit.VL, fit.K)), rel=1e-9)
 
 
+def test_slope_of_the_fitted_trough_has_an_interval(scn, demo):
+    """The slope is proportional to V / K^2; the bootstrap interval agrees with the first-order one."""
+    D = scn["alignment"]["excavated_diameter_m"]
+    c = demo["cases"][1]
+    y, r, z0 = np.array(c["offsets_m"]), np.array(c["readings_mm"]), c["axis_depth_m"]
+    fit = ba.fit_gaussian(y, r, z0, D, sigma_mm=demo["sigma_mm"])
+    grad = np.array([1 / fit.VL, -2 / fit.K])
+    half = 1.96 * float(np.sqrt(grad @ fit.cov @ grad))
+    lo, hi = c["bootstrap_ci95"]["max_slope_1_in"]
+    assert lo == pytest.approx(c["max_slope_fitted_1_in"] * np.exp(-half), rel=0.02)
+    assert hi == pytest.approx(c["max_slope_fitted_1_in"] * np.exp(half), rel=0.02)
+    assert c["max_slope_true_1_in"] / c["max_slope_design_1_in"] == pytest.approx((3.0 / 0.5 ** 2) / (2.2 / 0.42 ** 2), rel=1e-9)
+
+
 def test_sequence_of_readings_and_triggers(scn, demo):
     D, sigma = scn["alignment"]["excavated_diameter_m"], demo["sigma_mm"]
     a = scn["assumptions"]

@@ -182,6 +182,14 @@ def test_sensitivity_indices_raise_the_final_category(scn):
     assert rows["B11"]["action"].startswith("Stage 3 detailed evaluation (S1 Section 14.3.9")
 
 
+def test_structural_form_index_follows_cdc_table_14_3(buildings):
+    """S1 Table 14.3 gives index 2 to "buildings on mixed foundations" and "shophouses on shallow
+    foundations abutting each other"."""
+    named = [b for b in buildings if b.foundation == "mixed" or (b.foundation == "shallow" and "shophouse" in b.description.lower())]
+    assert [b.id for b in named] == ["B01", "B06", "B08"]
+    assert all(b.idx_form == 2 for b in named)
+
+
 def test_design_basis_screening_headline(scn, buildings):
     rows = sc.screen_all(scn, buildings, "design")
     assert [r["rank"] for r in rows] == list(range(1, 14))
@@ -191,7 +199,8 @@ def test_design_basis_screening_headline(scn, buildings):
     # buildings needing more than this study can give come first
     needs_more = [not r["action"].startswith("None") for r in rows]
     assert needs_more == sorted(needs_more, reverse=True)
-    assert sum(needs_more) == 6
+    assert sum(needs_more) == 7
+    assert by["B01"]["stage2_category"] == 0 and by["B01"]["final_category"] == 2  # sent on by its index alone
     assert rows[0]["id"] == "B06"
 
 

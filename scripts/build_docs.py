@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -14,7 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from scipy.stats import norm  # noqa: E402
+
 from tunnelscreen import building as bld  # noqa: E402
+from tunnelscreen import uncertainty as un  # noqa: E402
 
 
 def load(name: str):
@@ -92,16 +96,25 @@ def context() -> dict:
     top = max(shallow, key=lambda r: r["eps_max_pct"])
     c["max_eps"], c["max_eps_id"] = fmt(top["eps_max_pct"], 3), top["id"]
     c["vl_mean_kf"], c["vl_design_kf"] = zones["Z3"]["observed_vl"]["mean"], zones["Z3"]["design"]["VL"]
+    c["vl_char_kf"] = zones["Z3"]["observed_vl"]["characteristic_95"]
     mcb = unc["base"]["buildings"]
     p1 = {k: v["p_stage2_category_at_least"]["1"]["p"] for k, v in mcb.items() if "p_stage2_category_at_least" in v}
     worst = max(p1, key=p1.get)
     c["max_p_cat1"], c["max_p_cat1_id"] = pct(p1[worst], 1), worst
+    # strain is proportional to volume loss, so this is the volume loss at which that building reaches category 1 with the design K
+    c["vl_cat1"] = fmt(by_id[worst]["VL_pct"] * 100 * bld.CATEGORY_LIMITS[0] / by_id[worst]["eps_max_pct"], 1)
+    c["index_ids"] = " and ".join(k for k, v in sorted(mcb.items()) if v.get("p_final_category_at_least", {"2": {"p": 0}})["2"]["p"] == 1.0)
     ind = unc["independent_drives"]["buildings"]
     p1i = {k: v["p_stage2_category_at_least"]["1"]["p"] for k, v in ind.items() if "p_stage2_category_at_least" in v}
     worst_i = max(p1i, key=p1i.get)
     c["max_p_cat1_indep"], c["max_p_cat1_indep_id"] = pct(p1i[worst_i], 1), worst_i
     pz = [z["p_vl_exceeds_design"]["p"] for z in unc["base"]["zones"].values()]
     c["p_exceed_design_min"], c["p_exceed_design_max"] = pct(min(pz), 2), pct(max(pz), 2)
+    pm = []
+    for z in scn["ground_zones"]:
+        mu, sigma = un.lognormal_params_from_characteristic(z["observed_vl"]["mean"], z["observed_vl"]["characteristic_95"])
+        pm.append(float(norm.sf((math.log(z["design"]["VL"]) - mu) / sigma)))
+    c["p_exceed_sd_min"], c["p_exceed_sd_max"] = pct(min(pm), 2), pct(max(pm), 2)
     t0 = unc["tornado"][0]
     vlbar = next(b for b in t0["bars"] if b["input"].startswith("Volume loss (5th"))
     c["tornado_id"], c["tornado_vl_low"], c["tornado_vl_high"] = t0["building"], fmt(vlbar["low_pct"], 3), fmt(vlbar["high_pct"], 3)
@@ -159,6 +172,9 @@ def context() -> dict:
     c["ba_k"], c["ba_k_lo"], c["ba_k_hi"] = fmt(e["K"], 3), fmt(e["K_ci95"][0], 3), fmt(e["K_ci95"][1], 3)
     c["ba_true_vl"], c["ba_true_k"] = cb["true"]["VL"], cb["true"]["K"]
     c["ba_slope_fit"], c["ba_slope_design"] = f"{cb['max_slope_fitted_1_in']:.0f}", f"{cb['max_slope_design_1_in']:.0f}"
+    slope_ci = cb["bootstrap_ci95"]["max_slope_1_in"]
+    c["ba_slope_lo"], c["ba_slope_hi"], c["ba_slope_true"] = f"{slope_ci[0]:.0f}", f"{slope_ci[1]:.0f}", f"{cb['max_slope_true_1_in']:.0f}"
+    c["ba_n_alert"] = cb["review_states"]["alert"]
     cm = cb["centre_marker"]
     c["ba_first_alert_text"] = face_text(cm["first_review_state_at_D"])
     c["ba_first_proj_text"] = face_text(cm["first_projection_reaching_alert_at_D"])
@@ -264,7 +280,8 @@ def context() -> dict:
         ["Review levels of each instrument", "DERIVED", "Design-basis prediction and the alert factor"],
         ["Excavated diameter 6.6 m", "ILLUSTRATIVE", scn["alignment"]["diameter_basis"].replace("ILLUSTRATIVE: ", "")],
         ["Alignment (900 m, twin tunnels 15 m apart, axis 20 to 26 m deep), three ground zones along it", "SYNTHETIC", "inputs/scenario.json"],
-        ["Thirteen buildings: position, size, structure, foundation, sensitivity indices", "SYNTHETIC", "inputs/buildings.csv"],
+        ["Thirteen buildings: position, size, structure, foundation, sensitivity indices", "SYNTHETIC",
+         "inputs/buildings.csv; structural-form index 2 for abutting shophouses (B01, B06) and mixed foundations (B08) follows S1 Table 14.3"],
         ["Existing tunnel crossing above the drive", "SYNTHETIC", "inputs/scenario.json"],
         ["Settlement-marker readings in the back-analysis", "SYNTHETIC", "Generated from the Gaussian trough plus noise, seed fixed"],
     ]
@@ -294,7 +311,8 @@ def context() -> dict:
 
     # Words in the template that are not filled in from the results must still be true of them.
     claims = {
-        "B06 is slight or worse in every sample": mcb["B06"]["p_final_category_at_least"]["2"]["p"] == 1.0,
+        "B01 and B06 are slight or worse in every sample": c["index_ids"] == "B01 and B06",
+        "the bootstrap interval of the case B slope excludes the design slope": slope_ci[1] < cb["max_slope_design_1_in"],
         "no marker of case B reaches the work suspension level": cb["review_states"]["work_suspension"] == 0,
         "the fitted trough of case B is narrower and steeper than the design trough":
             cb["slope_steeper_than_design"] and cb["estimate"]["K"] < cb["design"]["K"],

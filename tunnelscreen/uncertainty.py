@@ -29,6 +29,17 @@ def lognormal_params(mean: float, q95: float) -> tuple[float, float]:
     return mu, sigma
 
 
+def lognormal_params_from_characteristic(mean: float, characteristic: float, t: float = 1.64485) -> tuple[float, float]:
+    """mu and sigma of a lognormal with the given mean and the standard deviation behind a
+    characteristic value of mean + t * sd, which is how S5 section 4.5.1 defines it. That value is
+    not a percentile of the data, so this is the other reading of S5 Table 2; its tail is longer.
+    """
+    if not characteristic > mean > 0.0:
+        raise ValueError("need 0 < mean < characteristic")
+    sigma2 = math.log(1.0 + ((characteristic - mean) / (t * mean)) ** 2)
+    return math.log(mean) - 0.5 * sigma2, math.sqrt(sigma2)
+
+
 def characteristic_value(mean: float, sd: float, t: float = 1.64485) -> float:
     """Characteristic volume loss as mean + t * sd (the worked example in S5 section 4.5.1)."""
     return mean + t * sd

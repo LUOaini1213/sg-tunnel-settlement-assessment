@@ -28,6 +28,17 @@ def test_lognormal_rejects_impossible_inputs():
         un.lognormal_params(0.1, 10.0)  # ratio too large for any lognormal
 
 
+def test_lognormal_from_characteristic_keeps_mean_and_standard_deviation():
+    mean, sd = 0.30, 0.24  # the worked example in S5 section 4.5.1
+    mu, sigma = un.lognormal_params_from_characteristic(mean, un.characteristic_value(mean, sd))
+    assert math.exp(mu + sigma ** 2 / 2) == pytest.approx(mean, rel=1e-12)
+    assert mean * math.sqrt(math.exp(sigma ** 2) - 1) == pytest.approx(sd, rel=1e-12)
+    for m, q in ((0.23, 0.5), (0.55, 1.2), (0.70, 1.5)):  # longer tail than the percentile match for every zone
+        assert un.lognormal_params_from_characteristic(m, q)[1] > un.lognormal_params(m, q)[1]
+    with pytest.raises(ValueError):
+        un.lognormal_params_from_characteristic(0.5, 0.5)
+
+
 def test_characteristic_value():
     assert un.characteristic_value(0.30, 0.24) == pytest.approx(0.694764)
     assert un.characteristic_value(1.0, 0.5, t=2.0) == 2.0
@@ -102,6 +113,7 @@ def test_monte_carlo_sensitivity_indices_shift_final_category(mc):
     # B06 carries a structural-form index of 2, so its final category is always at least 2
     assert mc["buildings"]["B06"]["p_final_category_at_least"]["2"]["p"] == 1.0
     assert mc["buildings"]["B06"]["p_stage2_category_at_least"]["2"]["p"] < 0.2
+    assert mc["buildings"]["B01"]["p_final_category_at_least"]["2"]["p"] == 1.0  # abutting shophouses as well
     # B05 carries a heritage index of 1
     assert mc["buildings"]["B05"]["p_final_category_at_least"]["1"]["p"] == 1.0
 

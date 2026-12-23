@@ -22,30 +22,35 @@ imitate a consultant's design report.
 
 ## Headline results
 
-- **Sources first.** {{n_facts}} statements were recorded with a locator and a supporting quotation from
-  {{n_sources}} public documents opened on {{access_date}}; {{n_verified}} are marked VERIFIED (the quotation was
-  matched against the text of the opened document) and {{n_unverified}} UNVERIFIED (primary papers that could not
-  be opened and are relied on only as reported by an opened source). See [docs/reference_sheet.md](docs/reference_sheet.md).
+- **Sources first.** {{n_facts}} statements were recorded. {{n_verified}} are marked VERIFIED: each has a locator and a
+  quotation matched against the text of one of {{n_sources}} public documents opened on {{access_date}}. The other
+  {{n_unverified}} are UNVERIFIED and have no quotation: primary papers that could not be opened and are relied on only
+  as reported by an opened source. See [docs/reference_sheet.md](docs/reference_sheet.md).
   The current LTA edition is Revision A3 (December 2025); it sends a building to detailed evaluation from
   category "slight", one category earlier than the 2019 revision.
 - **Verification.** {{n_checks}} published values or closed-form identities are reproduced to stated tolerances
   ([table below](#verification)), including the LTA formula coefficient 0.0031, Peck's properties of the error
   curve, and the four boundaries of the published damage chart for a building with length equal to height.
 - **Design-basis screening.** With LTA's typical trough width and volume loss, {{n_stage1}} of the
-  {{n_buildings}} SYNTHETIC buildings are negligible at Stage 1, {{n_low}} are low risk at Stage 2, and
+  {{n_buildings}} SYNTHETIC buildings stop at Stage 1 as negligible, {{n_low}} are low risk at Stage 2, and
   {{n_more}} need work this study cannot do: {{n_stage3_shallow}} on shallow foundations go to Stage 3 detailed
   evaluation, {{n_mixed}} on mixed foundations goes to Stage 3, and {{n_piled}} on piles need a pile assessment.
   The largest predicted tensile strain is {{max_eps}}% (building {{max_eps_id}}).
-- **Design basis against experience.** Published records from recent Singapore drives give much lower volume
-  losses than the design values (mean {{vl_mean_kf}}% against {{vl_design_kf}}% in Kallang Formation). Sampling
-  those records, the chance that any one shallow-founded building reaches Stage 2 category "very slight" or
-  higher is at most {{max_p_cat1}}% (building {{max_p_cat1_id}}); the chance that volume loss exceeds the design
-  value is {{p_exceed_design_min}}% to {{p_exceed_design_max}}% depending on the ground zone. These probabilities
-  depend on an assumed distribution shape and exclude stoppages; they are not risk figures for any project.
+- **Design basis against experience.** One paper on recent Singapore drives (S5) gives much lower volume losses
+  than the design values (Kallang Formation: mean {{vl_mean_kf}}%, 95% value {{vl_char_kf}}%, design {{vl_design_kf}}%).
+  Sampling a lognormal fitted to that paper's mean and 95% value, the highest chance for a single shallow-founded
+  building of reaching Stage 2 category "very slight" or higher is {{max_p_cat1}}% (building {{max_p_cat1_id}}); the chance
+  that volume loss exceeds the design value is {{p_exceed_design_min}}% to {{p_exceed_design_max}}% depending on the ground zone.
+- **Those probabilities may be too low.** Another opened paper (S7) reports Kallang Formation volume losses as
+  high as 3% on Downtown Line 3 and quotes 1.4 to 4% for the North East Line; with the design K, building
+  {{max_p_cat1_id}} reaches category 1 at about {{vl_cat1}}%. S5 also defines its 95% value as the mean plus 1.645 standard deviations,
+  not as a percentile. Fitting that standard deviation instead gives {{p_exceed_sd_min}}% to {{p_exceed_sd_max}}% for exceeding the
+  design value. The figures depend on the assumed shape and exclude stoppages; they are not risk figures for any project.
 - **What drives the answer.** In the sensitivity study for building {{tornado_id}}, {{tornado_order}}. Its
   maximum tensile strain moves from {{tornado_vl_low}}% to {{tornado_vl_high}}% across the 5th to 95th percentile
   of volume loss. The sensitivity indices for building form and condition can decide the outcome on their own:
-  building B06 is "slight" or worse in every sample because of its structural-form index, whatever the ground does.
+  buildings {{index_ids}}, abutting shophouses, are "slight" or worse in every sample because of the structural-form
+  index the CDC gives them (Table 14.3), whatever the ground does.
 - **A choice the method leaves open.** Eq. 9 and 10 of Mair, Taylor and Burland (1996) let a compressive average
   horizontal strain in a sagging span offset the bending strain. Setting it to zero instead, a cautious reading,
   {{variant_text}}
@@ -63,9 +68,10 @@ imitate a consultant's design report.
   alert factor of {{alert_factor}} is an ASSUMPTION.
 - **Back-analysis.** From {{ba_n}} SYNTHETIC marker readings with {{ba_sigma}} mm noise, the fit returns volume
   loss {{ba_vl}}% (95% interval {{ba_vl_lo}} to {{ba_vl_hi}}) and K {{ba_k}} ({{ba_k_lo}} to {{ba_k_hi}}) for a
-  true {{ba_true_vl}}% and {{ba_true_k}}. No marker reaches the work suspension level, yet the fitted trough is
-  narrower and therefore steeper (1:{{ba_slope_fit}}) than the design trough (1:{{ba_slope_design}}): a check
-  on settlement alone would have missed that. The reading on the centre line reaches the alert level
+  true {{ba_true_vl}}% and {{ba_true_k}}. {{ba_n_alert}} markers reach the alert level and none the work suspension level, yet
+  the fitted trough is narrower and slightly steeper (1:{{ba_slope_fit}}, bootstrap 95% interval 1:{{ba_slope_lo}} to
+  1:{{ba_slope_hi}}) than the design trough (1:{{ba_slope_design}}), which the settlement levels do not show. The margin is
+  small: the true trough behind the readings is 1:{{ba_slope_true}}. The reading on the centre line reaches the alert level
   {{ba_first_alert_text}}; the final settlement projected from the partial readings reaches it
   {{ba_first_proj_text}}, {{ba_lead}} tunnel diameters of advance earlier.
 - **An estimator compared.** On repeated SYNTHETIC arrays, a straight-line fit to the logarithm of the readings
@@ -89,7 +95,7 @@ imitate a consultant's design report.
 | Output | File |
 |---|---|
 | Four-page technical note (method, verification, results, limits) | [docs/technical_note.pdf](docs/technical_note.pdf) |
-| Sourced reference sheet ({{n_facts}} statements with quotations) | [docs/reference_sheet.md](docs/reference_sheet.md), [data/facts.csv](data/facts.csv) |
+| Sourced reference sheet ({{n_facts}} statements, {{n_verified}} with quotations) | [docs/reference_sheet.md](docs/reference_sheet.md), [data/facts.csv](data/facts.csv) |
 | Sources, access dates and terms | [DATA_SOURCES.md](DATA_SOURCES.md) |
 | Formula-by-formula audit against the sources | [docs/formula_audit.md](docs/formula_audit.md) |
 | Excel workbook with live formulas (trough and one Stage 2 check) | [workbook/trough_and_stage2.xlsx](workbook/trough_and_stage2.xlsx) |
@@ -130,7 +136,7 @@ tension ahead of the face and in sagging and compression behind it.
 
 ## Verification
 
-Published values reproduced by the code. Source IDs are listed in [DATA_SOURCES.md](DATA_SOURCES.md). The same
+Published values and closed-form identities reproduced by the code. Source IDs are listed in [DATA_SOURCES.md](DATA_SOURCES.md). The same
 checks are tests in `tests/test_published.py`.
 
 {{verification_table}}
@@ -251,6 +257,12 @@ The method assumes the building has no stiffness and follows the free-field grou
   tunnelling; closed-face machines develop less settlement at the face.
 - The subsurface relation was published for tunnels in clay; it is applied here to a stylised Old Alluvium zone
   with a scaling that is an assumption.
+- The monitoring counts apply CDC Section 13.4.9 and the 0.1% strain threshold of Cl. 13.4.7.2 only. The CDC also asks
+  for real-time monitoring of structures on mixed foundations over soft soil and of operating railways nearby
+  (Cl. 13.4.11.1), and for strain monitoring of buildings given protection works, so B08, the existing tunnel and the
+  Stage 3 buildings could add to them.
+- The CDC sends monuments and conservation buildings straight to Stage 3 (Section 14.3.8). None of the invented
+  buildings is taken to be one, and the code has no input for it.
 - Stage 3 evaluation, pile assessment, utilities, and protective works are outside the study.
 - Deep excavations are not covered, and neither is the condition of tunnel linings. The Clough and O'Rourke paper on
   excavation movements was not opened, so no value from it is used.
